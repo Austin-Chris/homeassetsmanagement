@@ -1,11 +1,10 @@
-from datetime import datetime, timezone
 import logging
+from datetime import datetime, timezone
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
-
 
 # ---------------------------------------------------------
 # Logging configuration
@@ -47,6 +46,7 @@ app.add_middleware(
 # Request model
 # ---------------------------------------------------------
 
+
 class MessageRequest(BaseModel):
     message: str
 
@@ -54,6 +54,7 @@ class MessageRequest(BaseModel):
 # ---------------------------------------------------------
 # Startup / shutdown
 # ---------------------------------------------------------
+
 
 @app.on_event("startup")
 async def startup_event():
@@ -72,6 +73,7 @@ async def shutdown_event():
 # Health endpoint
 # ---------------------------------------------------------
 
+
 @app.get("/health")
 async def health():
     logger.info("Health check requested")
@@ -87,6 +89,7 @@ async def health():
 # Root endpoint
 # ---------------------------------------------------------
 
+
 @app.get("/")
 async def root():
     logger.info("Root endpoint requested")
@@ -100,6 +103,7 @@ async def root():
 # ---------------------------------------------------------
 # Simple message endpoint
 # ---------------------------------------------------------
+
 
 @app.post("/message")
 async def message(request: MessageRequest):
@@ -118,6 +122,7 @@ async def message(request: MessageRequest):
 # ---------------------------------------------------------
 # Simple HTML test endpoint
 # ---------------------------------------------------------
+
 
 @app.get("/test", response_class=HTMLResponse)
 async def test_page():
