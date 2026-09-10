@@ -5,20 +5,19 @@ on:
     branches:
       - main
 
-
 permissions:
   contents: read
   id-token: write
 
-
 env:
   ACR_NAME: acragenticragdev8472
   IMAGE_NAME: agentic-rag
-
+  RESOURCE_GROUP: rg-agentic-rag-dev
+  CONTAINER_APP_NAME: ca-agentic-rag-api-dev
 
 jobs:
 
-  build-and-push:
+  build-push-deploy:
 
     runs-on: ubuntu-latest
 
@@ -72,3 +71,51 @@ jobs:
         run: |
           docker push \
             $ACR_NAME.azurecr.io/$IMAGE_NAME:${{ github.sha }}
+
+
+      # -----------------------------------------------
+      # Deploy to Azure Container Apps
+      # -----------------------------------------------
+
+      - name: Deploy to Container Apps
+        run: |
+          az containerapp update \
+            --name $CONTAINER_APP_NAME \
+            --resource-group $RESOURCE_GROUP \
+            --image $ACR_NAME.azurecr.io/$IMAGE_NAME:${{ github.sha }} \
+            --revision-suffix ${{ github.sha }}
+
+
+      # -----------------------------------------------
+      # Get Container App URL
+      # -----------------------------------------------
+
+      - name: Get application URL
+        id: app-url
+        run: |
+          FQDN=$(az containerapp show \
+            --name $CONTAINER_APP_NAME \
+            --resource-group $RESOURCE_GROUP \
+            --query properties.configuration.ingress.fqdn \
+            --output tsv)
+
+          echo "APP_URL=https://$FQDN" >> "$GITHUB_OUTPUT"
+
+          echo "Application URL: https://$FQDN"
+
+
+      # -----------------------------------------------
+      # Smoke test
+      # -----------------------------------------------
+
+      - name: Smoke test
+        run: |
+          echo "Testing application health..."
+
+          curl --fail \
+            --retry 10 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            "${{ steps.app-url.outputs.APP_URL }}/health"
+
+          echo "Smoke test passed."
