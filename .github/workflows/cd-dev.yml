@@ -72,9 +72,20 @@ jobs:
           docker push \
             $ACR_NAME.azurecr.io/$IMAGE_NAME:${{ github.sha }}
 
+      # -----------------------------------------------
+      # Generate short revision identifier
+      # -----------------------------------------------
+
+      - name: Generate revision suffix
+        id: revision
+        run: |
+          SHORT_SHA="${GITHUB_SHA::8}"
+          echo "REVISION_SUFFIX=rev-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "Revision suffix: rev-${SHORT_SHA}"
+
 
       # -----------------------------------------------
-      # Deploy to Azure Container Apps
+      # Deploy to Container Apps
       # -----------------------------------------------
 
       - name: Deploy to Container Apps
@@ -83,7 +94,7 @@ jobs:
             --name $CONTAINER_APP_NAME \
             --resource-group $RESOURCE_GROUP \
             --image $ACR_NAME.azurecr.io/$IMAGE_NAME:${{ github.sha }} \
-            --revision-suffix ${{ github.sha }}
+            --revision-suffix ${{ steps.revision.outputs.REVISION_SUFFIX }}
 
 
       # -----------------------------------------------
