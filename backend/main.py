@@ -1,3 +1,7 @@
+from azure.monitor.opentelemetry import configure_azure_monitor
+
+configure_azure_monitor()
+
 import logging
 from datetime import datetime, timezone
 

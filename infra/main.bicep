@@ -37,6 +37,16 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
   }
 }
 
+resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
+  name: 'appi-agentic-rag-${environment}'
+  location: location
+  kind: 'web'
+  properties: {
+    Application_Type: 'web'
+    WorkspaceResourceId: logAnalytics.id
+  }
+}
+
 
 // ---------------------------------------------------------
 // Azure Container Registry
@@ -85,3 +95,7 @@ resource containerAppsEnvironment 'Microsoft.App/managedEnvironments@2024-03-01'
     application: 'agentic-rag'
   }
 }
+
+output appInsightsName string = appInsights.name
+
+output appInsightsConnectionString string = appInsights.properties.ConnectionString
