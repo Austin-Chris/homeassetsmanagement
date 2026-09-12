@@ -97,5 +97,3 @@ resource containerAppsEnvironment 'Microsoft.App/managedEnvironments@2024-03-01'
 }
 
 output appInsightsName string = appInsights.name
-
-output appInsightsConnectionString string = appInsights.properties.ConnectionString

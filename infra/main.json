@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.46.1.21595",
-      "templateHash": "12193763684891949365"
+      "templateHash": "7387051271622277519"
     }
   },
   "parameters": {
@@ -116,10 +116,6 @@
     "appInsightsName": {
       "type": "string",
       "value": "[format('appi-agentic-rag-{0}', parameters('environment'))]"
-    },
-    "appInsightsConnectionString": {
-      "type": "string",
-      "value": "[reference(resourceId('Microsoft.Insights/components', format('appi-agentic-rag-{0}', parameters('environment'))), '2020-02-02').ConnectionString]"
     }
   }
 }
