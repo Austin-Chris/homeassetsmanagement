@@ -1,14 +1,21 @@
+import os
+
 from azure.monitor.opentelemetry import configure_azure_monitor
 
-configure_azure_monitor()
+APPLICATIONINSIGHTS_CONNECTION_STRING = os.getenv(
+    "APPLICATIONINSIGHTS_CONNECTION_STRING"
+)
 
-import logging
-from datetime import datetime, timezone
+if APPLICATIONINSIGHTS_CONNECTION_STRING:
+    configure_azure_monitor()
 
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
-from pydantic import BaseModel
+import logging  # noqa: E402
+from datetime import datetime, timezone  # noqa: E402
+
+from fastapi import FastAPI  # noqa: E402
+from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
+from fastapi.responses import HTMLResponse  # noqa: E402
+from pydantic import BaseModel  # noqa: E402
 
 # ---------------------------------------------------------
 # Logging configuration
