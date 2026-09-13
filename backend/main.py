@@ -7,7 +7,7 @@ APPLICATIONINSIGHTS_CONNECTION_STRING = os.getenv(
 )
 
 if APPLICATIONINSIGHTS_CONNECTION_STRING:
-    configure_azure_monitor()
+    configure_azure_monitor(logger_name="agentic-rag")
 
 import logging  # noqa: E402
 from datetime import datetime, timezone  # noqa: E402
@@ -27,7 +27,7 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger("agentic-rag")
-
+logger.setLevel(logging.INFO)
 
 # ---------------------------------------------------------
 # FastAPI application
