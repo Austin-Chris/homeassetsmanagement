@@ -26,7 +26,7 @@ logging.basicConfig(
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
 )
 
-logger = logging.getLogger("agentic-rag")
+logger = logging.getLogger("agentic-rag ")
 logger.setLevel(logging.INFO)
 
 # ---------------------------------------------------------
