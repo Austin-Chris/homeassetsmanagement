@@ -105,6 +105,7 @@ async def secret_check():
         "secret_length": len(DEMO_API_KEY) if DEMO_API_KEY else 0,
     }
 
+
 # ---------------------------------------------------------
 # Root endpoint
 # ---------------------------------------------------------
