@@ -6,6 +6,8 @@ APPLICATIONINSIGHTS_CONNECTION_STRING = os.getenv(
     "APPLICATIONINSIGHTS_CONNECTION_STRING"
 )
 
+DEMO_API_KEY = os.getenv("DEMO_API_KEY")
+
 if APPLICATIONINSIGHTS_CONNECTION_STRING:
     configure_azure_monitor(logger_name="agentic-rag")
 
@@ -95,6 +97,13 @@ async def health():
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 
+
+@app.get("/secret-check")
+async def secret_check():
+    return {
+        "secret_loaded": bool(DEMO_API_KEY),
+        "secret_length": len(DEMO_API_KEY) if DEMO_API_KEY else 0,
+    }
 
 # ---------------------------------------------------------
 # Root endpoint
