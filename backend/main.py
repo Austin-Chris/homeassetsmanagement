@@ -37,7 +37,7 @@ app = FastAPI(
     title="Enterprise Agentic RAG API",
     description="Initial backend for the Azure Agentic RAG application",
     version="0.1.0",
-) 
+)
 
 
 # ---------------------------------------------------------
@@ -117,7 +117,7 @@ async def root():
 
 
 @app.post("/message")
-async def message(request: MessageRequest): 
+async def message(request: MessageRequest):
     logger.info("Received message: %s", request.message)
 
     response = f"Backend received your message: {request.message}"
