@@ -6,8 +6,6 @@ APPLICATIONINSIGHTS_CONNECTION_STRING = os.getenv(
     "APPLICATIONINSIGHTS_CONNECTION_STRING"
 )
 
-DEMO_API_KEY = os.getenv("DEMO_API_KEY")
-
 if APPLICATIONINSIGHTS_CONNECTION_STRING:
     configure_azure_monitor(logger_name="agentic-rag")
 
@@ -39,7 +37,7 @@ app = FastAPI(
     title="Enterprise Agentic RAG API",
     description="Initial backend for the Azure Agentic RAG application",
     version="0.1.0",
-)
+) 
 
 
 # ---------------------------------------------------------
@@ -98,14 +96,6 @@ async def health():
     }
 
 
-@app.get("/secret-check")
-async def secret_check():
-    return {
-        "secret_loaded": bool(DEMO_API_KEY),
-        "secret_length": len(DEMO_API_KEY) if DEMO_API_KEY else 0,
-    }
-
-
 # ---------------------------------------------------------
 # Root endpoint
 # ---------------------------------------------------------
@@ -127,7 +117,7 @@ async def root():
 
 
 @app.post("/message")
-async def message(request: MessageRequest):
+async def message(request: MessageRequest): 
     logger.info("Received message: %s", request.message)
 
     response = f"Backend received your message: {request.message}"
