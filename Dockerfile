@@ -4,21 +4,22 @@ FROM python:3.12-slim
 # and make logs appear immediately
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app/src
 
 # Application directory
 WORKDIR /app
 
 # Install Python dependencies first
 # This allows Docker to cache this layer
-COPY backend/requirements.txt .
+COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy backend application
-COPY backend/ ./backend/
+COPY src/ ./src/
 
 # Container listens on 8000
 EXPOSE 8000
 
 # Start FastAPI
-CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "agentic_rag.main:app", "--host", "0.0.0.0", "--port", "8000"]

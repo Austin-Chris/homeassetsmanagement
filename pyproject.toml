@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 88
@@ -15,7 +15,7 @@ line-length = 88
 select = ["E", "F", "I"]
 
 [tool.coverage.run]
-source = ["backend"]
+source = ["src/agentic_rag"]
 
 [tool.coverage.report]
 show_missing = true

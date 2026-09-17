@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from backend.main import app
+from agentic_rag.main import app
 
 client = TestClient(app)
 
