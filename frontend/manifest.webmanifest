@@ -1,0 +1,12 @@
+{
+  "name": "HomeAsset",
+  "short_name": "HomeAsset",
+  "description": "Private, offline-first home asset management",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f4ef",
+  "theme_color": "#f4f4ef",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

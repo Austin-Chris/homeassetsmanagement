@@ -1,0 +1,6 @@
+{
+  "appId": "in.homeasset.app",
+  "appName": "HomeAsset",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

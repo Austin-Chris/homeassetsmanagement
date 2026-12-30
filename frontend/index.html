@@ -1,121 +1,17 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-    <title>Enterprise Agentic RAG</title>
-</head>
-
-<body>
-
-    <h1>Enterprise Agentic RAG</h1>
-
-    <p id="status">Checking backend...</p>
-
-    <hr>
-
-    <h2>Send Message</h2>
-
-    <input
-        type="text"
-        id="message"
-        placeholder="Enter a message"
-    >
-
-    <button onclick="sendMessage()">
-        Send
-    </button>
-
-    <p id="response"></p>
-
-
-    <script>
-
-        const BACKEND_URL = "http://localhost:8000";
-
-
-        // ------------------------------------------------
-        // Check backend
-        // ------------------------------------------------
-
-        async function checkBackend() {
-
-            try {
-
-                const response = await fetch(
-                    `${BACKEND_URL}/health`
-                );
-
-                const data = await response.json();
-
-                document.getElementById("status").innerText =
-                    `Backend status: ${data.status}`;
-
-            } catch (error) {
-
-                document.getElementById("status").innerText =
-                    "Backend is not reachable.";
-
-                console.error(error);
-            }
-        }
-
-
-        // ------------------------------------------------
-        // Send message
-        // ------------------------------------------------
-
-        async function sendMessage() {
-
-            const message =
-                document.getElementById("message").value;
-
-            if (!message) {
-                document.getElementById("response").innerText =
-                    "Please enter a message.";
-                return;
-            }
-
-
-            try {
-
-                const response = await fetch(
-                    `${BACKEND_URL}/message`,
-                    {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify({
-                            message: message
-                        })
-                    }
-                );
-
-
-                const data = await response.json();
-
-
-                document.getElementById("response").innerText =
-                    data.message;
-
-
-            } catch (error) {
-
-                document.getElementById("response").innerText =
-                    "Error communicating with backend.";
-
-                console.error(error);
-            }
-        }
-
-
-        // Check backend when page loads
-        checkBackend();
-
-    </script>
-
-</body>
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f4ef">
+    <meta name="description" content="Private, offline-first home asset management">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="app.css">
+    <title>HomeAsset | Know what you own</title>
+  </head>
+  <body>
+    <main id="app" aria-live="polite"></main>
+    <script type="module" src="app.js"></script>
+  </body>
 </html>
