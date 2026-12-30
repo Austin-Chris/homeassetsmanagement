@@ -4,7 +4,8 @@ const STORES = ['properties', 'rooms', 'items', 'projects', 'files', 'alerts'];
 const CATEGORIES = ['Appliance', 'Furniture', 'Fixture', 'Electronics', 'Tools', 'Other'];
 const app = document.querySelector('#app');
 const state = { view: 'overview', data: {}, propertyId: null, search: '', zoom: 1, unlocked: false, modal: null, paletteSelection: null };
-const cloudEnabled = window.location.protocol === 'https:' && !['localhost', '127.0.0.1'].includes(window.location.hostname);
+const hostedAuth = document.querySelector('meta[name="homeasset-hosted-auth"]')?.content === 'true' && !['localhost', '127.0.0.1'].includes(window.location.hostname);
+const cloudEnabled = document.querySelector('meta[name="homeasset-cloud-api"]')?.content === 'true';
 const cloudApi = '/api/v1';
 let database;
 let toastTimer;
@@ -295,7 +296,7 @@ function renderShell(content) {
       <div class="sidebar-bottom"><div class="storage-note"><span class="storage-dot"></span>Stored on this device</div><div class="profile"><div class="avatar">HA</div><div><div class="profile-name">Private space</div><div class="profile-sub">Local data only</div></div><button class="lock-button" data-action="lock" aria-label="Lock app" title="Lock app">${icon('lock', 16)}</button></div></div>
     </aside>
     <section class="workspace">
-      <header class="topbar"><div class="crumb">HomeAsset <span aria-hidden="true"> / </span> <strong>${active?.[1] || 'Overview'}</strong></div><div class="top-actions"><div class="local-label">${icon('lock', 14)} <span data-cloud-status>${cloudLabel}</span></div>${cloudEnabled ? '<a class="text-button" href="/.auth/logout">Sign out</a>' : ''}<button class="icon-button" data-action="lock" title="Lock app" aria-label="Lock app">${icon('lock')}</button></div></header>
+      <header class="topbar"><div class="crumb">HomeAsset <span aria-hidden="true"> / </span> <strong>${active?.[1] || 'Overview'}</strong></div><div class="top-actions"><div class="local-label">${icon('lock', 14)} <span data-cloud-status>${cloudLabel}</span></div>${hostedAuth ? '<a class="text-button" href="/.auth/logout">Sign out</a>' : ''}<button class="icon-button" data-action="lock" title="Lock app" aria-label="Lock app">${icon('lock')}</button></div></header>
       <div class="content">${content}</div>
     </section>
     <nav class="mobile-nav">${navItems.filter(item => ['overview', 'properties', 'floorplan', 'items', 'alerts'].includes(item[0])).map(item => navButton(item, true)).join('')}</nav>

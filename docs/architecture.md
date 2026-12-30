@@ -702,13 +702,17 @@ or service records.
 
 ## 19. Deployment and delivery
 
-The existing Azure scaffolding and CI/CD foundation remain unchanged at
-this stage.
+The free MVP uses Azure Static Web Apps for the PWA and keeps household
+records in browser IndexedDB. CI tests the API/security helpers, builds
+the PWA and Docker image, audits dependencies, and deploys the static app
+after validation. A Dockerized Container Apps API and managed-identity
+storage template are retained for a later production tier, but are not
+deployed in the MVP.
 
-Known foundation: - Python FastAPI application. - Docker image. - GitHub
-repository and GitHub Actions. - Azure Container Registry. - Azure
-Container Apps. - Log Analytics and Application Insights. - Azure Key
-Vault and managed-identity groundwork.
+Known foundation: - Local-first PWA and Capacitor shell. - FastAPI API
+and Docker image for future cloud persistence. - GitHub Actions. - Free
+Static Web Apps hosting with Entra owner-role access. - Existing ACR and
+Container Apps resources reserved for a future paid production path.
 
 Add databases, object storage, AI services, private networking, or
 background processing only after their requirements and decisions are
