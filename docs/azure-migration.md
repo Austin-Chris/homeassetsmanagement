@@ -34,3 +34,12 @@ The MVP uses Static Web Apps Free and incurs no Container Apps, ACR, database, o
 The MVP does not sync data to Azure. IndexedDB is browser-origin/profile scoped; records are not shared across browsers or devices. Export/import and cloud sync are future features and need a reviewed migration and conflict-resolution design before use with real household data.
 
 The Capacitor Android build is local-only. Native Entra sign-in and cloud sync are not configured; Android data lives separately from browser data. The workflow currently resolves npm ranges at install time because no lockfile was generated in this environment; generate and commit `package-lock.json` once Node/npm are available before treating Android builds as reproducible production artifacts.
+
+## MVP rollout gates
+
+1. **Local demo:** Confirm PIN setup, properties, rooms, assets, projects, attachments, alerts, offline reload, and the demo profile on the current browser. No Azure credentials or household data are required.
+2. **Free web demo:** Re-authenticate Azure CLI, create the Free Static Web App, configure the GitHub deployment-token secret and site URL variable, invite the single owner role, then verify owner sign-in and second-account denial. Keep cloud API sync disabled.
+3. **Android demo:** Generate and commit `frontend/package-lock.json`, run the Android CI job, install the debug APK on a device, and verify that records survive app restart in that Android app's local IndexedDB.
+4. **Production data:** Before enabling multi-device or cloud data, choose a paid storage budget, deploy the managed-identity API, add conflict/deletion recovery, perform cross-owner penetration tests, and design a reviewed import/export migration.
+
+The current deployment work is ready for gates 2 and 3, but gate 2 cannot proceed until Azure CLI is re-authenticated and gate 3 requires a committed npm lockfile for reproducible installs.
